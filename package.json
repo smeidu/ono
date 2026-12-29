@@ -70,7 +70,7 @@
   "dependencies": {
     "@earendil-works/pi-agent-core": "1.10.0",
     "@earendil-works/pi-ai": "1.10.0",
-    "@mediapipe/tasks-vision": "1.0.1",
+    "@mediapipe/tasks-vision": "1.5.0",
     "css-tree": "3.2.1",
     "jszip": "3.10.2",
     "mammoth": "1.12.3",
