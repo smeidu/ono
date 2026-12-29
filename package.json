@@ -80,7 +80,7 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "sharp": "0.35.6",
-    "unpdf": "1.8.1",
+    "unpdf": "3.1.0",
     "ws": "8.23.2",
     "zustand": "5.0.15",
     "@ono/electron-chrome-extensions": "file:vendor/electron-chrome-extensions"
