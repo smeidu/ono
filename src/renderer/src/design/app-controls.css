@@ -1,0 +1,207 @@
+.app-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 0 8px;
+  flex: none;
+  -webkit-app-region: no-drag;
+}
+.app-controls-divider {
+  width: 1px;
+  align-self: stretch;
+  margin-inline: 10px;
+  background: var(--hairline);
+  flex: none;
+}
+.window-bar > .app-controls {
+  height: 100%;
+  padding-right: 0;
+  border-right: 1px solid var(--hairline);
+}
+.window-bar .workspace-control {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  margin-left: -10px;
+  background: color-mix(in srgb, var(--surface-bar) 90%, #000);
+}
+.sidebar-app-controls .app-controls {
+  height: 100%;
+}
+.app-controls .workspace-control {
+  min-width: 0;
+}
+.app-controls .workspace-trigger {
+  display: flex;
+  justify-content: flex-start;
+  gap: 7px;
+  min-width: 0;
+  height: 34px;
+  padding-inline: 0;
+}
+.workspace-trigger svg {
+  flex: none;
+}
+div.workspace-menu {
+  position: fixed;
+  inset: auto;
+  width: min(288px, calc(100vw - 16px));
+  margin: 0;
+  max-height: calc(100vh - 110px);
+  overflow: auto;
+  color: var(--text-1);
+  -webkit-app-region: no-drag;
+}
+.workspace-menu:not(:popover-open) {
+  display: none;
+}
+.workspace-menu span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-menu hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 6px 0;
+}
+.workspace-menu-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.window-bar > .status {
+  padding: 0 14px 0 6px;
+  flex: none;
+  -webkit-app-region: no-drag;
+}
+.sidebar-app-controls {
+  display: flex;
+  align-items: center;
+  height: var(--wbar-h);
+  padding: 0;
+  gap: 0;
+  flex: none;
+  -webkit-app-region: drag;
+}
+.sidebar-app-controls .app-controls {
+  padding: 0 8px;
+  flex: 1;
+}
+.workspace-sidebar {
+  container-type: inline-size;
+}
+@container (max-width: 260px) {
+  .sidebar-app-controls .app-controls-divider {
+    margin-inline: 5px;
+  }
+  .sidebar-app-controls .app-controls .workspace-trigger {
+    gap: 4px;
+  }
+}
+.sidebar-app-controls .workspace-control {
+  flex: 1;
+}
+.sidebar-app-controls .workspace-trigger {
+  width: 100%;
+}
+.sidebar-app-controls .workspace-trigger span {
+  flex: 1;
+  text-align: left;
+  max-width: none;
+}
+.sidebar-status {
+  flex: none;
+  padding: 12px 16px;
+  border-top: 1px solid var(--hairline);
+}
+.sidebar-reveal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  -webkit-app-region: drag;
+}
+.sidebar-reveal button {
+  -webkit-app-region: no-drag;
+  width: 36px;
+  height: 32px;
+  margin: 0 3px;
+}
+[data-sidebar-drawer] {
+  --sidebar-reveal-width: 42px;
+}
+[data-sidebar-drawer][data-macos]:not([data-window-controls-hidden]) {
+  --sidebar-reveal-width: 130px;
+}
+[data-sidebar-drawer] .window-header .window-controls {
+  margin-left: var(--sidebar-reveal-width);
+}
+[data-sidebar-drawer] .overview .overview-heading {
+  padding-left: calc(var(--sidebar-reveal-width) + 12px);
+}
+.compact-layout-menu {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .window-bar .workspace-trigger span {
+    max-width: 80px;
+  }
+  .window-drag-space {
+    min-width: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .window-bar .workspace-trigger span {
+    max-width: 60px;
+  }
+  .window-bar .tab-layouts {
+    margin-inline: 4px;
+  }
+  .window-bar .tab-layouts button {
+    width: 26px;
+  }
+}
+@media (max-width: 620px) {
+  .window-bar .workspace-trigger span {
+    display: none;
+  }
+  .window-bar .tab-layouts {
+    display: none;
+  }
+  .compact-layout-menu {
+    display: block;
+  }
+}
+
+.compact-layout-menu {
+  position: relative;
+  -webkit-app-region: no-drag;
+}
+.compact-layout-menu > button {
+  width: 34px;
+  height: 34px;
+}
+.compact-layout-options {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 180px;
+  padding: 6px;
+  background: var(--surface-panel);
+  color: var(--text-1);
+  border: 1px solid var(--hairline-hi);
+  border-radius: 10px;
+  box-shadow: var(--shadow-window);
+  -webkit-app-region: no-drag;
+}
+.compact-layout-options button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px;
+}

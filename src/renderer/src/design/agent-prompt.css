@@ -1,0 +1,116 @@
+.agent-conversation-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.agent-prompt {
+  flex: none;
+  position: relative;
+  padding: 10px 20px 14px;
+  padding-inline: max(20px, calc((100% - 688px) / 2));
+  background: var(--agent-page, var(--surface-window));
+  border-top: 1px solid var(--hairline);
+  max-height: 55%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.agent-prompt .agent-prompt-field {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: 100%;
+  height: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 22px;
+  background: var(--control);
+}
+.agent-prompt textarea {
+  display: block;
+  resize: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  max-height: 132px;
+  padding: 8px;
+  font: 400 16px/24px var(--font-ui);
+  outline: none;
+  background: transparent;
+  color: var(--text-1);
+}
+.agent-surface .agent-prompt textarea:focus-visible {
+  outline: none;
+}
+.agent-prompt textarea::placeholder {
+  color: var(--text-2);
+}
+.agent-prompt-field:focus-within {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-solid) 20%, transparent);
+}
+.agent-prompt-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agent-prompt-tools > button,
+.agent-prompt-tools .agent-skill-picker > button {
+  min-width: 34px;
+  min-height: 34px;
+}
+.agent-prompt-tools .agent-prompt-send {
+  margin-inline-start: auto;
+  border-radius: 9px;
+  background: var(--accent-solid);
+  color: var(--bg-base);
+}
+.agent-prompt-send:disabled {
+  opacity: 0.4;
+}
+.agent-prompt-source {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.agent-prompt-source span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-prompt > .agent-attachments {
+  margin-bottom: 8px;
+}
+.agent-prompt-error,
+.agent-prompt-progress {
+  display: block;
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.agent-prompt-error {
+  color: var(--state-warn);
+}
+.agent-prompt.attachment-drop {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: -3px;
+}
+@container agent-window (max-width: 719px) {
+  .agent-surface[data-agent-view="studio"] .agent-conversation-column {
+    display: none;
+  }
+}
+@container agent-window (max-width: 399px) {
+  .agent-prompt {
+    padding-inline: 12px;
+  }
+}

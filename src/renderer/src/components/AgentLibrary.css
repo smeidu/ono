@@ -1,0 +1,164 @@
+.agent-library {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 850px;
+}
+.agent-library-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border, #8884);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.agent-library-tabs button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--accent, #9080ff) 18%, transparent);
+  border-color: var(--accent, #9080ff);
+}
+.agent-library h3 {
+  font-size: 15px;
+  margin: 22px 0 10px;
+}
+.agent-library form {
+  margin-block: 18px;
+}
+.agent-library label:not(.agent-library-import) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-block: 8px;
+}
+.agent-library form > label {
+  flex-direction: column;
+  align-items: stretch !important;
+}
+.agent-library form > label:has(input[type="checkbox"]) {
+  flex-direction: row;
+}
+.agent-library input:not([type="checkbox"]),
+.agent-library textarea,
+.agent-library select {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+  color: inherit;
+  background: var(--input-bg, #8881);
+  border: 1px solid var(--border, #8885);
+  border-radius: 7px;
+  padding: 9px 11px;
+  font: inherit;
+}
+.agent-library textarea {
+  resize: vertical;
+}
+.agent-library-card {
+  border: 1px solid var(--border, #8884);
+  border-radius: 10px;
+  padding: 14px;
+  margin-block: 12px;
+}
+.agent-library-card p {
+  margin: 8px 0;
+}
+.agent-library-card code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.agent-library-row,
+.agent-library-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.agent-library-row {
+  justify-content: space-between;
+}
+.agent-library-row > span {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.agent-library button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.agent-library-import {
+  display: inline-flex;
+  cursor: pointer;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #8885);
+  border-radius: 6px;
+}
+.agent-library-import input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.agent-library-import:focus-within {
+  outline: 2px solid var(--accent, #9080ff);
+}
+.agent-library-review,
+.agent-library-editor {
+  background: color-mix(in srgb, var(--accent, #9080ff) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, #9080ff) 35%, transparent);
+  border-radius: 10px;
+  padding: 14px;
+}
+.agent-library-memory {
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.agent-library-error {
+  color: #e66e76;
+}
+.agent-library-notice {
+  color: var(--accent, #9080ff);
+}
+.agent-library-empty {
+  opacity: 0.65;
+  padding: 20px 0;
+}
+.agent-library-connections,
+.agent-library-totals {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.agent-library-connections > article {
+  flex: 1;
+  min-width: 180px;
+}
+.agent-library-totals > span {
+  flex: 1;
+  min-width: 160px;
+  border: 1px solid var(--border, #8884);
+  border-radius: 10px;
+  padding: 18px;
+}
+.agent-library-totals strong {
+  display: block;
+  font-size: 24px;
+}
+.agent-library pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  max-height: 360px;
+  overflow: auto;
+}
+.agent-library table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.agent-library th,
+.agent-library td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border, #8884);
+}

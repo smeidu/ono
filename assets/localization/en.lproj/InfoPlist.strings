@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "ONO";
+"NSMicrophoneUsageDescription" = "ONO uses your microphone for voice conversations and dictation when you choose Start voice. Audio is sent to OpenAI for transcription.";
+"NSCameraUsageDescription" = "ONO uses your camera for optional local hand gestures. Camera frames stay on this Mac and are not recorded.";

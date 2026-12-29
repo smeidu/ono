@@ -1,0 +1,77 @@
+.request-context-body {
+  padding: 14px 0;
+  min-width: 0;
+}
+.request-context-source {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+  color: var(--text-1);
+}
+.request-context-source h4 {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.request-context-source p {
+  margin: 6px 0;
+}
+.request-context-source pre {
+  max-height: 180px;
+}
+.request-context-body > .caption {
+  margin: 10px 0;
+}
+.request-context-body > label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.request-context select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 6px;
+  padding: 8px;
+  background: var(--control);
+  color: var(--text-1);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.request-context select:focus-visible,
+.request-context summary:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
+}
+.request-context h3 {
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+.request-context-meta {
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.request-context-payload > details {
+  margin: 12px 0;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+}
+.request-context-payload summary {
+  font-size: 12px;
+  cursor: pointer;
+}
+.request-context pre {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--control);
+  color: var(--text-1);
+  font: 11px/1.6 var(--font-meta);
+  user-select: text;
+}

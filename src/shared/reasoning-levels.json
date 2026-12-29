@@ -1,0 +1,72 @@
+{
+  "anthropic:claude-fable-5-1": [
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "anthropic:claude-opus-5": [
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "anthropic:claude-sonnet-5": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "anthropic:claude-haiku-4-5-20251001": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high"
+  ],
+  "openrouter:x-ai/grok-4.7": ["low", "medium", "high", "xhigh"],
+  "openrouter:x-ai/grok-4.6": ["low", "medium", "high", "xhigh"],
+  "openrouter:moonshotai/kimi-k3": ["off", "low", "high", "max"],
+  "openai-codex:gpt-6-astra": [
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "openai-codex:gpt-5.6-sol": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "openai-codex:gpt-5.6-terra": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "openai-codex:gpt-5.6-luna": [
+    "off",
+    "minimal",
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ]
+}

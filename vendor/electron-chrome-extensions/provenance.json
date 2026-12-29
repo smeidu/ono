@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/samuelmaddock/electron-browser-shell",
+  "upstreamCommit": "927ac340c3c6cc462f636a50ccd9991df0cd2e12",
+  "upstreamPackage": "electron-chrome-extensions@4.9.0",
+  "sourcePath": "packages/electron-chrome-extensions/src",
+  "license": "GPL-3.0-only",
+  "modifications": "ONO-maintained TypeScript API compatibility, in-memory session storage, listener lifecycle, tab filtering, actual context-menu updates, removal of API payload logs, explicit unsupported errors and local build script. See README.md.",
+  "researchComparison": "The behavior of @iamevan/electron-chrome-extensions@4.9.5 informed compatibility diagnosis. Its unidentified original TypeScript source is not claimed as the provenance of this fork."
+}

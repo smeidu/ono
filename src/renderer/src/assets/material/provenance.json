@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/google/material-design-icons",
+  "retrieved": "2026-09-18",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "name": "MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].codepoints",
+      "sha": "e6ad45cb39ea8003a787bfe0ac805405271ef622",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/master/variablefont/MaterialSymbolsOutlined%5BFILL%2CGRAD%2Copsz%2Cwght%5D.codepoints"
+    },
+    {
+      "name": "MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].woff2",
+      "sha": "e0904bd22411bda835c16a145692c49eb50acbbf",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/master/variablefont/MaterialSymbolsOutlined%5BFILL%2CGRAD%2Copsz%2Cwght%5D.woff2"
+    }
+  ]
+}

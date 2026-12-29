@@ -1,0 +1,122 @@
+{
+  "name": "ono",
+  "version": "0.1.31",
+  "private": true,
+  "description": "ONO personal agent desktop for macOS",
+  "author": "smeidu",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && electron-vite build",
+    "start": "electron-vite preview",
+    "pretest": "install-electron",
+    "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "check:security": "node scripts/check-security-baseline.mjs",
+    "check:api-models": "ONO_CHECK_BUILT_WORKER=1 node --import tsx --test tests/api-model-process.test.ts",
+    "check:electron": "node scripts/check-electron.mjs",
+    "check:macos-window": "node scripts/check-macos-window.mjs",
+    "icon:build": "node scripts/build-app-icon.mjs",
+    "brand:build": "npm run icon:build && node scripts/build-brand.mjs",
+    "pack": "npm run build && node scripts/pack-macos.mjs",
+    "format:check": "prettier --check 'src/**/*.{ts,tsx,css}' 'tests/*.ts' 'scripts/*.mjs' electron.vite.config.ts",
+    "pack:mac": "npm run build && node scripts/pack-macos.mjs --arch arm64",
+    "check:mac-package": "node scripts/check-macos-package.mjs",
+    "prebuild": "node vendor/electron-chrome-extensions/build.mjs --check",
+    "predev": "node vendor/electron-chrome-extensions/build.mjs --check"
+  },
+  "build": {
+    "appId": "local.pagi.os",
+    "productName": "ONO",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "assets/gestures/{LICENSE.txt,README.md}",
+      "LICENSE",
+      "docs/licensing.md",
+      "assets/third-party/**/*"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": {
+      "hardenedRuntime": true,
+      "icon": "assets/app-icon/ONO.icns",
+      "target": "dir",
+      "minimumSystemVersion": "26.0",
+      "extendInfo": {
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": [
+          "en",
+          "de"
+        ],
+        "NSMicrophoneUsageDescription": "ONO uses your microphone for voice conversations and dictation when you choose Start voice. Audio is sent to OpenAI for transcription.",
+        "NSCameraUsageDescription": "ONO uses your camera for optional local hand gestures. Camera frames stay on this Mac and are not recorded."
+      },
+      "entitlements": "assets/entitlements.mac.plist",
+      "entitlementsInherit": "assets/entitlements.mac.plist"
+    },
+    "asarUnpack": [
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*"
+    ]
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@mediapipe/tasks-vision": "1.0.1",
+    "css-tree": "3.2.1",
+    "jszip": "3.10.2",
+    "mammoth": "1.12.3",
+    "motion": "13.2.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "0.35.6",
+    "unpdf": "1.8.1",
+    "ws": "8.23.2",
+    "zustand": "5.0.15",
+    "@ono/electron-chrome-extensions": "file:vendor/electron-chrome-extensions"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/css-tree": "3.2.0",
+    "@types/node": "26.4.1",
+    "@types/pdfkit": "0.17.6",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "electron-vite": "5.0.0",
+    "pdfkit": "0.20.2",
+    "playwright": "1.63.0",
+    "prettier": "3.9.6",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.13",
+    "typescript": "7.0.2",
+    "vite": "7.3.8",
+    "esbuild": "0.25.12",
+    "@electron/fuses": "2.1.3"
+  },
+  "license": "GPL-3.0-only",
+  "overrides": {
+    "tar@^7": "8.1.8",
+    "app-builder-lib": {
+      "semver": "7.8.6",
+      "minimatch": "11.0.13"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.13"
+    },
+    "@electron/asar": "4.3.4"
+  }
+}

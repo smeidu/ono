@@ -1,0 +1,56 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Dropbox — this repository lives inside a synced folder
+*conflicted copy*
+*Conflicted Copy*
+.dropbox
+.dropbox.attr
+.dropbox.cache
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Electron build output
+dist/
+!vendor/electron-chrome-extensions/dist/
+!vendor/electron-chrome-extensions/dist/**
+out/
+release/
+_LatestVersion/
+*.dmg
+*.app
+
+# Local configuration and secrets
+.env
+.ono-signing.json
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python rendering helpers
+__pycache__/
+*.py[cod]
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local feasibility runtime and test artifacts
+.pagi-runtime/
+.cache/
+evidence/m1/*.json
+evidence/m1/*.png

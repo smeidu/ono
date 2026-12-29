@@ -1,0 +1,288 @@
+.workspace-sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  padding-top: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-bar);
+  backdrop-filter: var(--blur);
+  border-right: 1px solid var(--hairline);
+  color: var(--text-1);
+}
+.workspace-sidebar[hidden],
+.sidebar-children[hidden],
+.window-bar[hidden],
+.sidebar-titlebar[hidden],
+.window-controls button[hidden] {
+  display: none;
+}
+.sidebar-titlebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--wbar-h);
+  z-index: 13;
+  background: var(--surface-bar);
+  -webkit-app-region: drag;
+}
+/* Keep the drag region inside the sidebar so it cannot cover the divider. */
+.workspace-sidebar > .sidebar-titlebar {
+  right: 0;
+  background: transparent;
+  z-index: auto;
+}
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  padding: 12px 12px 10px 16px;
+  gap: 4px;
+}
+.sidebar-heading strong {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+}
+.sidebar-heading button {
+  padding: 5px;
+}
+.sidebar-list {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-hi) transparent;
+  padding: 0 7px 16px;
+  min-height: 0;
+}
+.sidebar-workspace-group {
+  margin-bottom: 12px;
+}
+.sidebar-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.sidebar-children {
+  padding: 3px 0 0;
+}
+.sidebar-window-row {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  border-radius: 7px;
+  margin: 1px 0;
+}
+.sidebar-window-row[data-pinned] + .sidebar-window-row:not([data-pinned]) {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline-hi);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.sidebar-window-row.selected {
+  background: var(--hover);
+  box-shadow: inset 2px 0 var(--accent-solid);
+}
+.sidebar-window {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  padding: 6px 4px 6px 8px;
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.sidebar-window[aria-current="page"] {
+  color: var(--text-1);
+}
+.workspace-sidebar svg {
+  flex-shrink: 0;
+}
+.sidebar-tool {
+  padding: 4px;
+  width: 22px;
+  height: 26px;
+  flex: none;
+  color: var(--text-2);
+}
+.sidebar-tool:hover,
+.sidebar-tool:focus-visible {
+  color: var(--text-1);
+}
+.sidebar-pin {
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-pin[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+/* Keep row actions quiet without moving labels or hiding keyboard controls. */
+@media (hover: hover) and (pointer: fine) {
+  .sidebar-window-row .sidebar-close,
+  .sidebar-window-row .sidebar-pin {
+    opacity: 0;
+  }
+  .sidebar-window-row :is(.sidebar-close, .sidebar-pin) {
+    pointer-events: none;
+  }
+  .sidebar-window-row:is(:hover, :focus-within)
+    :is(.sidebar-close, .sidebar-pin) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.sidebar-attention {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 11px;
+  border-radius: 50%;
+}
+.sidebar-attention.blocked {
+  color: var(--state-warn);
+  border: 1px solid currentColor;
+}
+.sidebar-attention.done {
+  color: var(--state-ok);
+}
+.sidebar-new-view.sidebar-tool {
+  margin: 4px 0 0;
+  width: 32px;
+  height: 32px;
+}
+.sidebar-footer {
+  display: flex;
+  gap: 4px;
+  padding: 10px;
+  border-top: 1px solid var(--hairline);
+}
+.sidebar-footer button {
+  font-size: 12px;
+  padding: 6px;
+}
+.sidebar-footer button:last-child {
+  margin-left: auto;
+}
+.sidebar-resize {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  border-radius: 0;
+  cursor: col-resize;
+  padding: 0;
+  touch-action: none;
+}
+/* A generous hit target with a single continuous visual divider. */
+.sidebar-resize::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 3px;
+  width: 1px;
+}
+.sidebar-resize:hover,
+.sidebar-resize:focus-visible {
+  background: transparent;
+}
+.sidebar-resize:hover::after,
+.sidebar-resize:focus-visible::after {
+  background: var(--hairline-hi);
+}
+.sidebar-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sidebar-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-bar);
+  opacity: 0.65;
+  z-index: 11;
+  border-radius: 0;
+}
+.workspace-sidebar.drawer {
+  background: var(--bg-base);
+  box-shadow: var(--shadow-window);
+}
+.desktop.sidebar-desktop {
+  touch-action: auto;
+}
+.sidebar-desktop .window-header {
+  cursor: default;
+}
+.desktop.sidebar-obscured {
+  visibility: hidden !important;
+}
+@media (pointer: coarse) {
+  .sidebar-window-row {
+    min-height: 44px;
+  }
+  .sidebar-tool {
+    width: 32px;
+    height: 40px;
+  }
+}
+
+/* Pinned views form a compact, wrapping launcher below their workspace. */
+.sidebar-pinned-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+  padding: 6px 4px 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline-hi);
+}
+.sidebar-pinned-tile {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  height: 44px;
+  background: var(--hover);
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.sidebar-pinned-tile.selected {
+  border-color: var(--accent-solid);
+  box-shadow: inset 0 -2px var(--accent-solid);
+  background: color-mix(in srgb, var(--accent-solid) 12%, var(--surface-panel));
+}
+.sidebar-pinned-tile > .sidebar-window {
+  height: 100%;
+  width: 100%;
+  padding: 10px;
+  justify-content: center;
+  border-radius: inherit;
+}
+.sidebar-pinned-tile > .sidebar-window:hover {
+  background: var(--hover);
+}
+.sidebar-pinned-tile .website-icon,
+.sidebar-pinned-tile > .sidebar-window > svg {
+  width: 20px;
+  height: 20px;
+}
+.sidebar-pinned-tile :is(.sidebar-attention, .browser-unread) {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+.sidebar-pinned-tile .browser-muted {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+}

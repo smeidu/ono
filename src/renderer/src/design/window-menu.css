@@ -1,0 +1,114 @@
+.window-overflow {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  z-index: 5;
+  cursor: default;
+}
+.window-overflow-trigger {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 7px;
+  color: var(--text-2);
+}
+.window-overflow-trigger:hover,
+.window-overflow-trigger[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--text-1);
+}
+.window-menu {
+  position: fixed;
+  margin: 0;
+  width: 272px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 12px;
+  background: var(--surface-panel);
+  backdrop-filter: var(--blur);
+  color: var(--text-1);
+  box-shadow: var(--shadow-window);
+  font-size: 13px;
+  cursor: default;
+}
+.window-menu > button,
+.window-menu .window-move-trigger,
+.window-menu .move-menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  text-align: left;
+}
+.window-menu kbd {
+  color: var(--text-2);
+  font-size: 11px;
+}
+.window-menu hr {
+  margin: 5px 4px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+.window-menu-zoom {
+  display: flex;
+  align-items: center;
+  padding: 5px 4px 5px 10px;
+  gap: 2px;
+}
+.window-menu-zoom span {
+  flex: 1;
+}
+.window-menu-zoom button {
+  min-width: 30px;
+  height: 30px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--control);
+}
+.window-menu-zoom .zoom-reset {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.window-menu .move-menu {
+  inset: auto;
+  top: inherit;
+  left: inherit;
+  margin: 0;
+  max-width: calc(100vw - 16px);
+}
+.view-width-setting {
+  display: grid;
+  gap: 12px;
+  margin: 12px 8px;
+  font-size: 13px;
+}
+.view-width-setting > span {
+  display: flex;
+  justify-content: space-between;
+}
+.view-width-setting input {
+  width: 100%;
+  accent-color: var(--accent-solid);
+}
+.view-width-scope {
+  margin: 8px 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* A guest view does not bubble pointer events to the shell. This transparent
+   dismissal layer keeps context-menu clicks from reaching the page below. */
+.tab-context-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.tab-context-menu {
+  inset: auto;
+}

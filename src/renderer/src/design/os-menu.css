@@ -1,0 +1,126 @@
+.os-menu-trigger {
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--text-2);
+  border-radius: 7px;
+}
+.os-menu-trigger:hover,
+.os-menu-trigger[aria-expanded="true"] {
+  color: var(--text-1);
+  background: var(--hover);
+}
+.os-menu-trigger:active {
+  background: var(--matte);
+}
+.os-menu-mark {
+  width: 26px;
+  height: 10px;
+  display: block;
+  background: currentColor;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+.os-menu,
+.os-submenu {
+  width: 190px;
+  padding: 5px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 10px;
+  background: var(--surface-panel);
+  color: var(--text-1);
+  box-shadow: var(--shadow-window);
+  backdrop-filter: var(--blur);
+  overflow: visible;
+}
+.os-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+.os-menu-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: transparent;
+}
+.os-menu button {
+  display: flex;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  text-align: left;
+  justify-content: space-between;
+  gap: 8px;
+}
+.os-menu button:hover,
+.os-menu button:focus-visible,
+.os-menu button[aria-expanded="true"] {
+  background: var(--hover);
+  outline: none;
+}
+.os-menu button:active {
+  background: var(--matte);
+}
+.os-menu kbd {
+  font: inherit;
+  color: var(--text-2);
+}
+.os-menu > hr {
+  margin: 5px 4px;
+  border: 0;
+  border-top: 1px solid var(--hairline-hi);
+}
+.os-mode-menu {
+  position: relative;
+}
+.os-submenu {
+  position: absolute;
+  left: calc(100% + 5px);
+  top: -6px;
+  width: 170px;
+}
+.os-submenu::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -7px;
+}
+.os-submenu[hidden] {
+  display: none;
+}
+.os-submenu button {
+  justify-content: flex-start;
+}
+.os-mode-check {
+  display: inline-flex;
+  width: 14px;
+  flex: none;
+}
+.tab-layouts {
+  display: flex;
+  align-self: center;
+  padding: 2px;
+  margin: 0 8px;
+  gap: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  -webkit-app-region: no-drag;
+}
+.tab-layouts button {
+  width: 27px;
+  height: 25px;
+  padding: 4px;
+  border-radius: 5px;
+}
+.tab-layouts button[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--text-1);
+  box-shadow: 0 1px 3px #0003;
+}

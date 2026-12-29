@@ -1,0 +1,421 @@
+.settings-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(920px, calc(100vw - 48px));
+  height: min(760px, calc(100vh - 64px));
+  max-width: none;
+  max-height: none;
+  color: var(--text-1);
+  background: var(--surface-window);
+  border: 1px solid var(--hairline-hi);
+  border-radius: 16px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+}
+.password-managers > section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline-hi);
+}
+.password-manager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.settings-dialog-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px 18px;
+}
+.settings-dialog-header > div {
+  flex: 1;
+}
+.settings-dialog-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.settings-dialog-header p {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.settings-dialog-header > button {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background: var(--control);
+}
+.settings-tabs {
+  display: flex;
+  flex: none;
+  padding: 0 20px;
+  gap: 4px;
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+}
+.settings-tabs button {
+  flex: none;
+  padding: 12px;
+  border-radius: 6px 6px 0 0;
+  font-size: 13px;
+  color: var(--text-2);
+  border-bottom: 2px solid transparent;
+}
+.settings-tabs button[aria-selected="true"] {
+  color: var(--text-1);
+  background: var(--control);
+  border-bottom-color: var(--accent-solid);
+}
+.settings-dialog .settings-content {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  padding: 24px 28px 32px;
+  scrollbar-color: var(--hairline-hi) transparent;
+  scrollbar-width: thin;
+}
+.settings-content [role="tabpanel"][hidden] {
+  display: none;
+}
+.settings-content [role="tabpanel"] {
+  outline-offset: 6px;
+}
+.settings-content [role="tabpanel"] h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.settings-content [role="tabpanel"] h2:not(:first-child) {
+  margin-top: 24px;
+}
+.settings-dialog .intelligence-settings {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.settings-dialog .settings-content p {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.settings-dialog .settings-content .caption {
+  font-size: 12px;
+}
+.settings-dialog .theme-grid {
+  margin-top: 20px;
+}
+.settings-dialog dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 12px 24px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.settings-dialog :is(dt, dd) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settings-dialog dd {
+  margin: 0;
+  color: var(--text-2);
+}
+.settings-dialog .trackpad-guide {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.trackpad-guide > li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding-block: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.trackpad-guide h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.settings-dialog .trackpad-guide p {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.trackpad-illustration {
+  width: 100%;
+  color: var(--text-2);
+}
+.trackpad-outline {
+  fill: var(--control);
+  stroke: var(--hairline-hi);
+}
+.trackpad-pane {
+  fill: var(--surface-window);
+  stroke: var(--hairline-hi);
+}
+.trackpad-contact {
+  fill: var(--surface-window);
+}
+.trackpad-direction {
+  color: var(--accent-solid);
+  stroke-width: 2;
+}
+@media (max-width: 560px) {
+  .settings-dialog dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .settings-dialog dd {
+    margin-bottom: 12px;
+  }
+  .trackpad-guide > li {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+.local-model-settings {
+  display: grid;
+  gap: 12px;
+  margin-block: 24px;
+  min-width: 0;
+}
+.local-model-settings h3,
+.local-model-settings p {
+  margin: 0;
+}
+.local-model-settings > label,
+.local-model-auth > label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+.local-model-settings input:not([type="checkbox"]),
+.local-model-settings select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 10px;
+  color: var(--text-1);
+  background: var(--surface-panel);
+  font: inherit;
+}
+.local-model-settings input:focus-visible,
+.local-model-settings select:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
+}
+.local-model-settings .local-model-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.local-model-auth > label {
+  margin-block-start: 12px;
+}
+.local-model-auth summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.local-model-actions button {
+  padding: 8px 12px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 8px;
+}
+.local-model-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.local-model-settings .local-model-capabilities {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .settings-dialog {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 32px);
+  }
+  .settings-dialog-header,
+  .settings-dialog .settings-content {
+    padding: 20px;
+  }
+  .settings-tabs {
+    padding: 0 8px;
+  }
+  .settings-dialog .intelligence-selectors {
+    grid-template-columns: 1fr;
+  }
+}
+
+.intelligence-access-card {
+  margin-block: 20px 28px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 12px;
+  background: var(--surface-panel);
+  overflow: hidden;
+}
+.intelligence-access-header {
+  padding: 16px 16px 0;
+  border-bottom: 1px solid var(--hairline-hi);
+  background: var(--control);
+}
+.intelligence-access-header h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.intelligence-access-header [role="tablist"] {
+  display: flex;
+  gap: 4px;
+}
+.intelligence-access-header [role="tab"] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 8px;
+  border-radius: 6px 6px 0 0;
+  border-bottom: 3px solid transparent;
+  color: var(--text-2);
+  font-size: 13px;
+}
+.intelligence-access-header [role="tab"]:hover {
+  background: var(--surface-panel);
+  color: var(--text-1);
+}
+.intelligence-access-header [role="tab"][aria-selected="true"] {
+  background: var(--surface-panel);
+  border-bottom-color: var(--accent);
+  color: var(--text-1);
+  font-weight: 600;
+}
+.intelligence-access-content {
+  padding: 20px;
+  min-width: 0;
+}
+.intelligence-access-content > :first-child {
+  margin-top: 0;
+}
+.intelligence-access-content:focus-visible,
+.intelligence-access-header [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.api-settings,
+.api-settings label,
+.subscription-web {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.api-settings label {
+  gap: 8px;
+  font-size: 13px;
+}
+.api-settings p,
+.intelligence-access-content .intelligence-selectors,
+.subscription-connection p,
+.subscription-web h3,
+.subscription-web p,
+.chatgpt-model-refresh p {
+  margin: 0;
+}
+.api-credentials {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.api-settings input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-panel);
+  border: 1px solid var(--hairline-hi);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--text-1);
+  font: inherit;
+}
+.api-settings input:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 2px;
+}
+.api-settings .api-session,
+.api-model-actions,
+.subscription-web > div,
+.chatgpt-model-refresh {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.api-settings button,
+.subscription-web button,
+.subscription-connection button,
+.chatgpt-model-refresh button {
+  min-height: 34px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.api-credentials button {
+  min-height: 42px;
+}
+.api-settings button:enabled:hover,
+.subscription-web button:hover,
+.subscription-connection button:enabled:hover,
+.chatgpt-model-refresh button:enabled:hover {
+  background: var(--control);
+}
+.api-model-actions,
+.subscription-web {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline-hi);
+}
+.api-model-actions .api-default {
+  margin-inline-start: auto;
+  color: var(--text-1);
+  font-weight: 600;
+}
+.api-model-actions .apply-model {
+  margin-inline-start: auto;
+  font-weight: 600;
+  background: var(--control);
+}
+.api-model-actions .caption {
+  color: var(--text-2);
+}
+.api-settings [role="alert"] {
+  overflow-wrap: anywhere;
+}
+.subscription-model strong {
+  align-self: center;
+  font-size: 15px;
+}
+.chatgpt-model-refresh {
+  margin-block: 12px;
+}
+.subscription-web {
+  margin-top: 8px;
+  gap: 8px;
+}
+.subscription-web h3 {
+  font-size: 14px;
+}
+@media (max-width: 540px) {
+  .api-credentials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .api-model-actions .apply-model {
+    margin-inline-start: 0;
+  }
+}

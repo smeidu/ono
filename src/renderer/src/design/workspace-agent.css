@@ -1,0 +1,77 @@
+.workspace-agent-summary {
+  cursor: pointer;
+  color: var(--text-1);
+}
+.workspace-tasks header span {
+  color: var(--text-2);
+}
+.workspace-tasks {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+.workspace-tasks header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.workspace-tasks header span,
+.workspace-task small {
+  font-size: 12px;
+}
+.workspace-task-list {
+  max-height: 320px;
+  overflow: auto;
+}
+.workspace-task + .workspace-task {
+  border-top: 1px solid var(--hairline);
+}
+.workspace-task summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.workspace-task summary::-webkit-details-marker {
+  display: none;
+}
+.workspace-task summary > svg {
+  flex-shrink: 0;
+  transform: rotate(90deg);
+}
+.workspace-task[open] summary > svg {
+  transform: rotate(180deg);
+}
+.workspace-task summary:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: -2px;
+}
+.workspace-task summary > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-task summary small {
+  color: var(--text-2);
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+.workspace-task[open] summary > span {
+  white-space: normal;
+}
+.workspace-task-result {
+  padding: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.workspace-task-result > div {
+  margin-bottom: 12px;
+}
+.workspace-task-result > div > small {
+  color: var(--text-2);
+}

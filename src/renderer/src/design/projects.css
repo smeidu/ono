@@ -1,0 +1,281 @@
+.create-project {
+  width: min(530px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: clamp(20px, 4vw, 30px);
+  color: var(--text-1);
+  background: var(--surface-window);
+  border: 1px solid var(--hairline-hi);
+  border-radius: var(--r-window);
+  box-shadow: var(--shadow-window);
+  font-size: 14px;
+  -webkit-app-region: no-drag;
+}
+.create-project form {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.create-project
+  :is(
+    header,
+    footer,
+    button,
+    .project-name-input,
+    .project-source,
+    .project-tip
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.create-project header {
+  justify-content: space-between;
+}
+.create-project h1 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.create-project :is(label, h2, summary),
+.project-instructions > span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.create-project summary {
+  cursor: pointer;
+}
+.create-project button {
+  border-radius: 24px;
+  padding: 7px;
+  justify-content: center;
+}
+.create-project button:hover:not(:disabled) {
+  background: var(--hover);
+}
+.create-project button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.create-project svg {
+  flex: none;
+}
+.create-project .project-name-input,
+.create-project .project-source,
+.project-instructions textarea {
+  margin-top: 9px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface-bar);
+}
+.create-project .project-name-input:focus-within,
+.project-instructions textarea:focus {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 1px;
+}
+.create-project .project-name-input input:focus-visible,
+.create-project .project-name-input input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  border: 0;
+  color: inherit;
+  font-weight: 400;
+}
+.create-project .project-source {
+  min-height: 100px;
+  justify-content: center;
+  background: transparent;
+}
+.create-project .project-source > div {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.create-project .project-pick {
+  padding: 8px 13px;
+  background: var(--control);
+  font-weight: 500;
+}
+.create-project .project-path {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 8px;
+}
+.project-path span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-path small {
+  display: block;
+  user-select: text;
+}
+.create-project small,
+.project-instructions small,
+.project-tip {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.create-project summary small {
+  margin-left: 6px;
+}
+.create-project .project-tip {
+  padding: 13px 15px;
+  background: var(--control);
+  border-radius: 12px;
+}
+.create-project footer {
+  justify-content: flex-end;
+}
+.create-project footer button {
+  padding: 10px 17px;
+  font-weight: 500;
+}
+.create-project footer button[type="submit"],
+.create-project footer button[type="submit"]:hover:not(:disabled) {
+  background: var(--text-1);
+  color: var(--surface-window);
+}
+.create-project [role="alert"] {
+  color: var(--state-warn);
+  overflow-wrap: anywhere;
+}
+.project-instructions {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 22px;
+}
+.create-project .project-instructions {
+  margin: 0;
+}
+.create-project .project-instructions > span {
+  position: absolute;
+  clip-path: inset(100%);
+}
+.project-instructions textarea {
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  font-weight: 400;
+}
+[data-theme="eink"] .create-project {
+  box-shadow: none;
+  border: 2px solid;
+}
+.workspace-menu .projects-header,
+.project-choice,
+.project-windows,
+.project-windows button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace-menu .projects-header {
+  padding: 4px 8px 10px;
+  justify-content: space-between;
+  font-size: 13px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 5px;
+}
+.workspace-menu .projects-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  background: var(--control);
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 7px 10px;
+}
+.workspace-menu input[type="search"] {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--control);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.project-choice svg {
+  flex: none;
+}
+.project-windows {
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.project-windows h2 {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.project-windows h2 span {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.project-windows button {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--surface-panel);
+  border: 1px solid var(--hairline);
+  font-size: 12px;
+}
+.project-windows button:hover {
+  border-color: var(--hairline-hi);
+}
+.overview .overview-heading .workspace-identity {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.overview .workspace-identity small,
+.overview .overview-heading h1 {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.overview .workspace-identity svg {
+  flex: none;
+}
+.overview .overview-heading h1 {
+  margin: 3px 0 0 26px;
+}
+.overview-actions:has(:popover-open) {
+  opacity: 1;
+}
+.overview-actions .move-menu button {
+  border-radius: 7px;
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  text-align: left;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+}
+.create-project footer {
+  flex-wrap: wrap;
+}
+.create-project .project-access {
+  display: grid;
+  gap: 3px;
+  margin-right: auto;
+  font-size: 11px;
+  color: var(--text-2);
+  font-weight: 400;
+}
+.project-access select {
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}

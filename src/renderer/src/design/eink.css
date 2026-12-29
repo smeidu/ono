@@ -1,0 +1,297 @@
+/* Paper, ink and rules. Shape and typography carry hierarchy, without glow. */
+[data-theme="eink"] {
+  color-scheme: light;
+  --bg-base: #f5f5f3;
+  --bg-glow-a: transparent;
+  --bg-glow-b: transparent;
+  --surface-window: #fff;
+  --surface-panel: #f5f5f3;
+  --surface-bar: #f5f5f3;
+  --matte: #ececec;
+  --hairline: #d6d6d6;
+  --hairline-hi: #777;
+  --text-1: #111;
+  --text-2: #444;
+  --text-3: #62625f;
+  --accent-from: #111;
+  --accent-to: #111;
+  --accent-solid: #111;
+  --state-ok: #111;
+  --state-warn: #444;
+  --state-busy: #444;
+  --control: #ececec;
+  --hover: #ddd;
+  --blur: none;
+  --texture: none;
+  --font-meta: "Roboto Mono", monospace;
+  --shadow-window: none;
+  --shadow-window-unfocused: none;
+  --shadow-bar: none;
+  --shadow-accent: none;
+  --active-glow: none;
+  --r-window: 10px;
+  --r-panel: 10px;
+  --r-chip: 5px;
+}
+/* Settings controls are also available when another theme is selected. */
+.swatch.eink {
+  background: linear-gradient(90deg, #111 50%, #f5f5f3 50%);
+  border: 1px solid #111;
+}
+.eink-app-settings {
+  margin-top: 24px;
+  padding-block: 20px;
+  border-block: 1px solid var(--hairline);
+}
+.eink-app-settings h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.eink-app-settings p {
+  max-width: 660px;
+}
+.eink-app-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.eink-app-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.eink-app-choices input {
+  accent-color: var(--accent-solid);
+  width: 16px;
+  height: 16px;
+}
+/* Keep functional run feedback; its own rule respects Reduce Motion. */
+[data-theme="eink"] *:not(.agent-status-activity),
+[data-theme="eink"] *::before,
+[data-theme="eink"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  backdrop-filter: none !important;
+}
+[data-theme="eink"] .workspace-backdrop {
+  display: none;
+}
+[data-theme="eink"]
+  :is(.window, .settings-dialog, .downloads-panel, [popover]) {
+  border: 2px solid #111;
+  border-radius: 10px;
+  box-shadow: none;
+}
+[data-theme="eink"] .window.inactive {
+  border-color: #888;
+}
+[data-theme="eink"] .window.immersive {
+  border: 0;
+  border-radius: 0;
+}
+[data-theme="eink"] .window-header {
+  border-bottom: 1px solid #111;
+  background: #f5f5f3;
+}
+[data-theme="eink"] .web-content {
+  border-radius: 0 0 8px 8px;
+}
+[data-theme="eink"] .tab {
+  font-weight: 500;
+}
+[data-theme="eink"]
+  :is(
+    .sidebar-window-row.selected,
+    .settings-tabs button[aria-selected="true"],
+    .theme-grid button.selected
+  ) {
+  background: #111;
+  color: #fff;
+  box-shadow: none;
+}
+[data-theme="eink"]
+  :is(.tab.active, .sidebar-window-row.selected)
+  :is(button, small, svg) {
+  color: inherit;
+}
+[data-theme="eink"] :is(.tab, .sidebar-window-row) img {
+  filter: grayscale(1);
+}
+[data-theme="eink"] :is(.address, .text-button, .theme-grid button) {
+  border: 1px solid #111;
+}
+[data-theme="eink"] :is(.window-bar, .workspace-sidebar) {
+  border-color: #111;
+}
+[data-theme="eink"] .window-bar {
+  --surface-bar: #222;
+  --surface-panel: #333;
+  --hairline: #555;
+  --hairline-hi: #999;
+  --text-1: #f5f5f3;
+  --text-2: #ddd;
+  --text-3: #bbb;
+  --hover: #444;
+  background: #222;
+  color: #f5f5f3;
+}
+[data-theme="eink"] .window-bar .workspace-control {
+  background: #111;
+}
+[data-theme="eink"] .window-bar .tab.active {
+  --surface-panel: #f5f5f3;
+  --text-1: #111;
+  --text-2: #444;
+  background: #f5f5f3;
+  color: #111;
+  border-color: #555;
+}
+[data-theme="eink"] .window-bar :focus-visible {
+  outline-color: currentColor;
+}
+/* Floating menus retain their paper palette instead of inheriting the bar. */
+[data-theme="eink"] .window-bar [popover] {
+  --surface-panel: #f5f5f3;
+  --control: #ececec;
+  --text-1: #111;
+  --text-2: #444;
+  --text-3: #62625f;
+  --hairline: #d6d6d6;
+  --hairline-hi: #777;
+  --hover: #ddd;
+  --surface-bar: #f5f5f3;
+  color: #111;
+}
+[data-theme="eink"] button:disabled {
+  opacity: 0.55;
+}
+[data-theme="eink"] :focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+[data-theme="eink"] ::selection {
+  color: #fff;
+  background: #111;
+}
+[data-theme="eink"] .load-line.loading {
+  background: #111;
+  opacity: 1;
+}
+/* Grayscale is on the guest surface, not the page root: fixed-position app
+   controls keep their containing block. Only explicitly enabled apps qualify. */
+webview[data-eink="true"],
+.overview-image img[data-eink="true"] {
+  filter: grayscale(1);
+}
+[data-theme="eink"] .agent-surface {
+  --agent-page: #fff;
+  --agent-header: #111;
+  --agent-card: #fff;
+  --agent-soft: #f5f5f3;
+  --agent-border: #aaa;
+  --agent-reading-heading: var(--font-ui);
+}
+[data-theme="eink"] .agent-surface .agent-heading {
+  /* Popovers and native controls inherit this header's inverted palette. */
+  color-scheme: dark;
+  --text-1: #fff;
+  --text-2: #ddd;
+  --text-3: #ccc;
+  --accent-solid: #fff;
+  --hairline: #777;
+  --hairline-hi: #aaa;
+  --control: #333;
+  --hover: #444;
+  --agent-card: #222;
+  --agent-soft: #333;
+  --surface-window: #333;
+  --surface-panel: #222;
+  color: #fff;
+  border-bottom: 2px solid #111;
+}
+[data-theme="eink"] .agent-surface .agent-heading :focus-visible {
+  outline-color: #fff;
+}
+[data-theme="eink"] .agent-surface .agent-heading-mark {
+  border: 1px solid #aaa;
+  border-radius: 7px;
+  background: #111;
+}
+[data-theme="eink"] .agent-surface .agent-heading-title h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+[data-theme="eink"] .agent-surface .agent-header-status {
+  font-family: var(--font-meta);
+  font-size: 11px;
+}
+[data-theme="eink"] .agent-surface .agent-model-trigger {
+  border-color: #aaa;
+  border-radius: 999px;
+  background: #222;
+}
+[data-theme="eink"] .agent-surface .agent-message.message.user {
+  border: 2px solid #111;
+  border-radius: 8px;
+  background: #f5f5f3;
+}
+[data-theme="eink"] .agent-surface .agent-message-label {
+  font: 500 11px/1.5 var(--font-meta);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #444;
+}
+[data-theme="eink"] .agent-surface .cited-answer :is(h1, h2, h3) {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+[data-theme="eink"] .agent-surface blockquote {
+  font-family: Georgia, serif;
+  border-left: 3px solid #111;
+  color: #444;
+}
+[data-theme="eink"] .agent-surface :is(code, pre) {
+  background: #f5f5f3;
+  color: #111;
+  border-color: #aaa;
+}
+[data-theme="eink"] .agent-surface .agent-prompt {
+  border-top: 2px solid #111;
+  background: #f5f5f3;
+}
+[data-theme="eink"] .agent-surface .agent-prompt-field {
+  border: 2px solid #111;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+[data-theme="eink"] .agent-surface .agent-prompt-field:focus-within {
+  outline: 1px solid #111;
+  outline-offset: 3px;
+}
+[data-theme="eink"] .agent-prompt-tools .agent-prompt-send {
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+}
+[data-theme="eink"] :is(.workspace-tasks, .workspace-agent-summary) {
+  border: 2px solid #111;
+  border-radius: 8px;
+  background: #fff;
+}
+[data-theme="eink"] .workspace-tasks header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #111;
+}
+[data-theme="eink"] .workspace-task small {
+  font-family: var(--font-meta);
+  font-size: 11px;
+}
+
+.theme-grid button[data-theme-choice="eink"] {
+  text-transform: none;
+}

@@ -1,0 +1,87 @@
+@font-face {
+  font-family: "ONO Material Symbols";
+  src: url("../assets/material/MaterialSymbolsOutlined.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: block;
+}
+.material-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  font-family: "ONO Material Symbols";
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "FILL" 0,
+    "GRAD" 0,
+    "opsz" 24;
+  line-height: 1;
+  text-transform: none;
+  overflow: hidden;
+}
+.workspace-icon-picker {
+  min-width: 0;
+  text-align: left;
+}
+.workspace-common-icons,
+.workspace-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.workspace-icon-picker button {
+  min-height: 34px;
+  padding: 4px;
+}
+.workspace-icon-picker button[aria-pressed="true"] {
+  background: var(--text-1);
+  color: var(--surface-panel);
+  outline: 1px solid var(--text-1);
+}
+.workspace-icon-picker details {
+  margin-top: 8px;
+}
+.workspace-icon-picker summary {
+  cursor: pointer;
+  font-size: 12px;
+  padding-block: 8px;
+}
+.workspace-icon-picker input {
+  width: 100%;
+  margin-block: 6px;
+}
+.workspace-icon-picker label {
+  font-size: 12px;
+}
+.workspace-icon-grid {
+  max-height: 240px;
+  overflow: auto;
+  padding: 3px;
+}
+.workspace-icon-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.workspace-welcome-identity {
+  width: min(360px, 90vw);
+  margin: 18px auto;
+}
+.workspace-welcome-identity > label {
+  display: block;
+  font-size: 13px;
+  text-align: left;
+}
+.workspace-welcome-identity input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--hairline-hi);
+  border-radius: 6px;
+  margin-block: 5px 10px;
+}
+.empty:has(.workspace-welcome-identity) {
+  max-height: 100%;
+  overflow-y: auto;
+  pointer-events: auto;
+}

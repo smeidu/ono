@@ -1,0 +1,42 @@
+{
+  "name": "@ono/electron-chrome-extensions",
+  "version": "4.9.0-ono.1",
+  "description": "ONO's source-backed GPL extension bridge, based on electron-chrome-extensions 4.9.0",
+  "author": "Samuel Maddock and contributors; ONO modifications by smeidu",
+  "license": "GPL-3.0-only",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.js"
+    },
+    "./preload": "./dist/chrome-extension-api.preload.js",
+    "./browser-action": {
+      "types": "./types/browser-action.d.ts",
+      "import": "./dist/esm/browser-action.mjs",
+      "require": "./dist/cjs/browser-action.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "files": [
+    "src",
+    "types",
+    "dist",
+    "build.mjs",
+    "README.md",
+    "UPSTREAM-README.md",
+    "UPSTREAM-LICENSE.md",
+    "LICENSE-GPL",
+    "LICENSE-PATRON.md",
+    "provenance.json"
+  ],
+  "dependencies": {
+    "debug": "^4.3.1"
+  }
+}

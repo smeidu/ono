@@ -1,0 +1,253 @@
+.canvas-drawings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Children share a stacking context with the window cards. */
+}
+.canvas-viewport[data-draw],
+.canvas-viewport[data-draw] .canvas-world {
+  cursor: crosshair;
+}
+.canvas-viewport:is([data-draw], [data-tool="pan"]) .canvas-world {
+  pointer-events: none;
+}
+.canvas-viewport[data-tool="select"] :is(.drawing-box, .drawing-handle) {
+  pointer-events: auto;
+}
+.canvas-viewport[data-tool="select"] .drawing-hit {
+  pointer-events: stroke;
+  cursor: move;
+}
+.canvas-drawing,
+.drawing-palette button {
+  --ink: var(--text-1);
+  --paper: #f0ede6;
+}
+[data-ink="gold"] {
+  --pigment: #d38b00;
+  --tint: #ffea92;
+}
+[data-ink="blue"] {
+  --pigment: #4287ff;
+  --tint: #bbd9ff;
+}
+[data-ink="green"] {
+  --pigment: #20a37c;
+  --tint: #b4edcf;
+}
+[data-ink="rose"] {
+  --pigment: #e95881;
+  --tint: #ffc6d6;
+}
+:is(.canvas-drawing, .drawing-palette button):not([data-ink="graphite"]) {
+  --ink: color-mix(in srgb, var(--pigment) 74%, var(--text-1));
+  --paper: var(--tint);
+}
+.canvas-drawing {
+  position: absolute;
+  color: var(--ink);
+  outline: none;
+  user-select: none;
+}
+.canvas-drawing:is([data-selected], :focus-visible):not([data-kind="arrow"]) {
+  outline: calc(1.5px * var(--inverse-zoom)) solid var(--accent-solid);
+  outline-offset: calc(3px * var(--inverse-zoom));
+}
+.canvas-drawing[data-kind="arrow"][data-selected] {
+  color: var(--accent-solid);
+}
+
+.drawing-box {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  cursor: move;
+  padding: 12px;
+  font: 500 24px/1.3 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+.drawing-box > :is(span, textarea) {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.drawing-box textarea {
+  user-select: text;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  color: inherit;
+  background: transparent;
+  resize: none;
+  border: none;
+  outline: none;
+  cursor: text;
+}
+.drawing-box textarea::placeholder {
+  color: currentColor;
+  opacity: 0.65;
+}
+.canvas-drawing[data-kind="note"] .drawing-box {
+  padding: 20px;
+  border-radius: 4px;
+  background:
+    linear-gradient(170deg, #fff2, transparent 70%, #0000000a), var(--paper);
+  color: #29261f;
+  box-shadow:
+    0 1px 2px #0001,
+    0 6px 14px -5px #0003;
+}
+.canvas-drawing[data-kind="text"] .drawing-box {
+  padding: 4px;
+  font-size: 30px;
+  font-weight: 550;
+  text-shadow: 0 0 4px var(--bg-base);
+}
+.canvas-drawing:is([data-kind="rectangle"], [data-kind="ellipse"])
+  .drawing-box {
+  border: 3px solid currentColor;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 9%, var(--bg-base));
+  padding: min(10%, 14px);
+  text-align: center;
+}
+.canvas-drawing[data-kind="ellipse"] .drawing-box {
+  border-radius: 50%;
+  padding: 0;
+  place-items: center;
+}
+.canvas-drawing[data-kind="ellipse"] .drawing-box > :is(span, textarea) {
+  max-width: 72%;
+  max-height: 72%;
+}
+.canvas-drawing:is([data-kind="rectangle"], [data-kind="ellipse"])
+  .drawing-box
+  span {
+  align-self: safe center;
+  max-height: 100%;
+}
+.canvas-drawing[data-editing] .drawing-box {
+  cursor: text;
+}
+.canvas-drawing[data-editing][data-kind="text"] .drawing-box {
+  background: var(--bg-base);
+}
+.drawing-stroke {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.drawing-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--surface-window);
+  border: 1.75px solid var(--accent-solid);
+  border-radius: 3px;
+  transform: translate(-50%, -50%) scale(var(--inverse-zoom));
+  cursor: nwse-resize;
+}
+.drawing-handle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+.drawing-handle:not([data-handle="resize"]) {
+  border-radius: 50%;
+  cursor: crosshair;
+}
+.drawing-handle:hover {
+  background: var(--accent-solid);
+}
+.canvas-minimap rect[data-mini-drawing] {
+  fill: var(--accent-solid);
+  stroke: var(--accent-solid);
+}
+.canvas-actions,
+.drawing-tools {
+  width: max-content;
+  scrollbar-width: thin;
+}
+.canvas-actions > * {
+  flex: none;
+}
+.canvas-viewport[data-draw] .canvas-card {
+  transition: none;
+}
+.canvas-viewport[data-draw] [data-snap] {
+  outline: 4px solid var(--accent-solid);
+  outline-offset: 4px;
+}
+.canvas-controls.drawing-tools {
+  min-height: 48px;
+  padding: 5px;
+  gap: 2px;
+  box-shadow:
+    0 2px 6px #0001,
+    0 8px 26px -10px #0003;
+}
+.drawing-tools button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  padding: 0;
+}
+.drawing-tools button[aria-pressed="true"] {
+  color: var(--surface-window);
+  background: var(--text-1);
+}
+.canvas-divider {
+  height: 20px;
+  width: 1px;
+  flex: none;
+  margin: 0 4px;
+  background: var(--hairline-hi);
+}
+.drawing-palette {
+  display: flex;
+  align-items: center;
+}
+.drawing-palette button {
+  width: 30px;
+  padding: 3px;
+  flex: none;
+}
+.drawing-palette span {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface-window);
+}
+.drawing-palette button[aria-pressed="true"] span {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+[data-theme="eink"] .canvas-drawing[data-ink] {
+  --ink: #111;
+  --paper: white;
+}
+[data-theme="eink"] .canvas-drawing[data-kind="note"] .drawing-box {
+  background: white;
+  box-shadow: 3px 3px #111;
+  border: 2px solid #111;
+}
+[data-theme="eink"] .drawing-palette {
+  display: none;
+}
